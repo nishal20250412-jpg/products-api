@@ -13,4 +13,6 @@ public class Address {
     public String getStreet() { return street; }
     public String getCity() { return city; }
     public String getPostcode() { return postcode; }
+
+
 }
