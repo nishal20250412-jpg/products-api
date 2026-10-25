@@ -38,4 +38,22 @@ public class ProductService {
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
+
+    public ProductService() {
+        addProduct(new DigitalProduct(
+                null,
+                "Java Course",
+                2500.0,
+                "https://example.com/java",
+                500.0
+        ));
+
+        addProduct(new PhysicalProduct(
+                null,
+                "Laptop",
+                150000.0,
+                2.5,
+                "35 x 25 x 2 cm"
+        ));
+    }
 }
