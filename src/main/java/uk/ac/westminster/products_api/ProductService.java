@@ -56,4 +56,11 @@ public class ProductService {
                 "35 x 25 x 2 cm"
         ));
     }
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+        for (Product p : Products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
 }

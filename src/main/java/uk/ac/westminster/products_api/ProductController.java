@@ -9,10 +9,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-    @GetMapping("/{id}")
-    public Product getById(@PathVariable Long id) {
-        return new Product(id, "Laptop", 999.99);
-    }
+
 
     @Autowired
     private ProductService productService;
@@ -25,16 +22,27 @@ public class ProductController {
     public Product getProductById(@PathVariable Long id) {
         return productService.getProductById(id).orElse(null);
     }
+
+    // Product is abstract, so Jackson can't build it from JSON.
+    // Temporary fix: use a concrete subclass (proper fix in Lectures 6/7).
+
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
+
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
+
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
+    }
+
+    @GetMapping("/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 }
