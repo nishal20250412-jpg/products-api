@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.model;
 // A PhysicalProduct IS-A Product because it is a type of product with physical characteristics.
 // A ShoppingCart is NOT a Product because it HAS-A collection of products rather than being a product itself.
 
